@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fever — Aide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/fever-74ba7d15.css">
+<link rel="icon" href="favicon.ico">
+<style>
+  .aide-item { display:flex; gap:12px; align-items:flex-start; margin:10px 0; }
+  .aide-item img { image-rendering:pixelated; }
+  /* colonne d'icônes de largeur fixe : les textes s'alignent quelle que soit l'icône */
+  .aide-item > img { flex:0 0 34px; object-fit:contain; object-position:center top; margin-top:2px; }
+  .aide-item p { margin:0; }
+  .aide-item b { color:#feba2b; }
+  .aide-group { margin-bottom:22px; align-items:stretch; }
+  /* les panneaux gardent leur taille et se centrent face à l'illustration */
+  .aide-group .fv-side { display:flex; flex-direction:column; gap:14px; justify-content:center; }
+  .aide-group .fv-side .fv-panel { flex:0 0 auto; margin:0; }
+  /* et une illustration plus petite que ses cartes se centre face à elles */
+  .aide-group > div:not(.fv-side) { display:flex; flex-direction:column; justify-content:center; }
+</style>
+</head>
+<body>
+<div id="fv-page">
+  <div id="fv-head"></div>
+  <nav id="fv-nav"></nav>
+  <div id="fv-main">
+
+    <div data-lang="fr">
+    <!-- 1er groupe : illustration | L'histoire -->
+    <div class="fv-cols aide-group">
+      <div>
+        <div id="fv-gamebox">
+          <img src="img/site/pousty_intro.jpg" width="400" height="256" alt="Les statues des dieux" style="display:block">
+        </div>
+      </div>
+      <div class="fv-side">
+        <div class="fv-panel">
+          <h2><img src="img/site/help/pousty.png" width="24" height="24" alt="" style="vertical-align:middle;image-rendering:pixelated"> L'histoire</h2>
+          <p>L'archipel de <b style="color:#feba2b">Gonkrogme</b> est rongé par la fièvre : les
+          <b style="color:#feba2b">Bakélites</b>, d'infâmes créatures de chocolat, ont envahi les îles
+          et corrompu la mer.
+          Vous êtes <b style="color:#feba2b">Pousty</b> : explorez les îles,
+          débarrassez-les de leurs monstres.</p>
+          <div class="aide-item"><img src="img/site/help/ile_visitee.png" width="24" height="23" alt="">
+            <p>Libérez les îles rongées par la fièvre et ramenez le calme en battant
+            tous leurs monstres.</p></div>
+          <div class="aide-item"><img src="img/site/help/portail.png" width="33" height="27" alt="">
+            <p>Réunissez les <b>sept runes</b> pour activer le <b>portail</b>, terrassez son gardien,
+            et un nouvel archipel s'ouvre.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2e groupe : Se déplacer + Les combats | illustration -->
+    <div class="fv-cols aide-group">
+      <div class="fv-side">
+        <div class="fv-panel">
+          <h2><img src="img/site/help/ile_liberee.png" width="24" height="23" alt="" style="vertical-align:middle;image-rendering:pixelated"> Se déplacer</h2>
+          <div class="aide-item"><img src="img/site/help/selecteur.png" width="24" height="24" alt="">
+            <p>Cliquez une case : Pousty s'y rend et ramasse les objets au passage.</p></div>
+          <div class="aide-item"><img src="img/site/help/pierre_saut.png" width="24" height="24" alt="">
+            <p>Les <b>pierres de saut</b> mènent aux îles voisines — un
+            <b>arc-en-ciel</b> <img src="img/site/help/rainbow.png" width="15" height="10" alt="" style="vertical-align:middle;image-rendering:pixelated">
+            par saut, gratuit depuis une île pacifiée.</p></div>
+          <!-- statue_crop : l'original a 24 px de transparence en haut, qui décalaient
+               visuellement l'icône par rapport à son texte (l'original est conservé) -->
+          <div class="aide-item"><img src="img/site/help/statue_crop.png" width="24" height="36" alt="">
+            <p><b>Seize îles</b> de l'archipel abritent la <b>statue</b> d'un dieu.
+            Elle n'apparaît qu'une fois l'île débarrassée de ses monstres et cette île
+            devient votre point de retour, où l'objet <b>Fil d'ariane</b> vous téléporte
+            depuis n'importe où.</p></div>
+        </div>
+        <div class="fv-panel">
+          <h2><img src="img/site/help/monstre.png" width="24" height="24" alt="" style="vertical-align:middle;image-rendering:pixelated"> Les combats</h2>
+          <div class="aide-item"><img src="img/site/help/de.png" width="24" height="24" alt="">
+            <p>Marchez sur un monstre : duel en <b>mini-jeux éclair</b>. Épreuve réussie = un cœur
+            en moins pour lui ; échec = des dégâts pour vous et la température qui monte.</p></div>
+          <div class="aide-item"><img src="img/site/help/camembeurk.png" width="22" height="24" alt="">
+            <p><b>Camembeurk</b> — touche <b style="color:#feba2b">[C]</b> : vous soigne
+            pendant le duel.</p></div>
+          <div class="aide-item"><img src="img/site/help/volovent.png" width="22" height="24" alt="">
+            <p><b>Vol-o-vent</b> — touche <b style="color:#feba2b">[V]</b> : vous fait fuir
+            l'épreuve en cours.</p></div>
+          <div class="aide-item"><img src="img/site/help/burilame.png" width="24" height="22" alt="">
+            <p><b>Burilame</b> — touche <b style="color:#feba2b">[B]</b> : blesse
+            l'adversaire.</p></div>
+        </div>
+      </div>
+      <div>
+        <div id="fv-gamebox">
+          <img src="img/site/pousty_histoire_400x436.jpg" width="400" height="436" alt="Pousty au combat" style="display:block">
+        </div>
+      </div>
+    </div>
+
+    <!-- 3e groupe : Les ressources + crédits | illustration -->
+    <div class="fv-cols aide-group">
+      <div>
+        <div id="fv-gamebox">
+          <img src="img/site/pousty_boutique_400x436.jpg" width="400" height="436" alt="Pousty au frais" style="display:block">
+        </div>
+      </div>
+      <div class="fv-side">
+        <div class="fv-panel">
+          <h2><img src="img/site/help/glacon_bleu.png" width="20" height="24" alt="" style="vertical-align:middle;image-rendering:pixelated"> Les ressources</h2>
+          <div class="aide-item"><img src="img/site/help/glacon_rose.png" width="20" height="24" alt="">
+            <p>Les <b>glaçons</b> sont vos parties : un par combat. Au sol, un glaçon vaut 5 parties,
+            un gros bloc 20.</p></div>
+          <div class="aide-item"><img src="img/site/help/coffre.png" width="24" height="24" alt="">
+            <p>Les <b>coffres</b> s'ouvrent avec une <b>clé</b>
+            <img src="img/site/help/cle.png" width="16" height="16" alt="" style="vertical-align:middle;image-rendering:pixelated"> ;
+            les <b>coffres verts</b> exigent la Baguette magique.</p></div>
+          <div class="aide-item"><img src="img/site/help/coeur_q1.png" width="24" height="22" alt="">
+            <p><b>Quatre quarts de cœur</b> = une vie maximale de plus en combat.</p></div>
+          <div class="aide-item"><img src="img/site/help/sac.png" width="24" height="24" alt="">
+            <p>Le <b>sac</b> (barre du bas, en jeu) : objets permanents et activables
+            (radar, prisme, dé, fil d'ariane…). <b>21 objets</b> à découvrir pour vous
+            aider dans votre quête, sans compter les sept runes.</p></div>
+        </div>
+        <!-- crédits : à la place du bloc « Le compte » -->
+        <div class="fv-credits">
+          <p><b>Code originel :</b> <a href="https://motion-twin.com" target="_blank" rel="noopener">Motion Twin</a>.</p>
+          <p>Tous les éléments graphiques sont tirés du jeu d'origine et restent la
+          propriété de Motion Twin.</p>
+          <p><b>Portage JavaScript :</b> <a href="https://kitsune.ovh/">Kitsune</a>, avec
+          Claude.</p>
+          <p><b>Code source :</b> <a href="https://github.com/realKitsune/twinoid-fever" target="_blank" rel="noopener">GitHub</a></p>
+        </div>
+      </div>
+    </div>
+
+    </div>
+    <div data-lang="en">
+    <div class="fv-cols aide-group">
+      <div>
+        <div id="fv-gamebox">
+          <img src="img/site/pousty_intro.jpg" width="400" height="256" alt="The gods' statues" style="display:block">
+        </div>
+      </div>
+      <div class="fv-side">
+        <div class="fv-panel">
+          <h2><img src="img/site/help/pousty.png" width="24" height="24" alt="" style="vertical-align:middle;image-rendering:pixelated"> The story</h2>
+          <p>The <b style="color:#feba2b">Gonkrogme</b> archipelago is riddled with fever: the
+          <b style="color:#feba2b">Bakelites</b>, vile chocolate creatures, have invaded the islands
+          and corrupted the sea. You are <b style="color:#feba2b">Pousty</b>: explore the islands
+          and rid them of their monsters.</p>
+          <div class="aide-item"><img src="img/site/help/ile_visitee.png" width="24" height="23" alt="">
+            <p>Free the fever-ridden islands and bring back calm by beating all their monsters.</p></div>
+          <div class="aide-item"><img src="img/site/help/portail.png" width="33" height="27" alt="">
+            <p>Gather the <b>seven runes</b> to activate the <b>portal</b>, slay its guardian,
+            and a new archipelago opens up.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fv-cols aide-group">
+      <div class="fv-side">
+        <div class="fv-panel">
+          <h2><img src="img/site/help/ile_liberee.png" width="24" height="23" alt="" style="vertical-align:middle;image-rendering:pixelated"> Moving around</h2>
+          <div class="aide-item"><img src="img/site/help/selecteur.png" width="24" height="24" alt="">
+            <p>Click a tile: Pousty walks there and picks up items on the way.</p></div>
+          <div class="aide-item"><img src="img/site/help/pierre_saut.png" width="24" height="24" alt="">
+            <p><b>Jump stones</b> lead to neighbouring islands — one
+            <b>rainbow</b> <img src="img/site/help/rainbow.png" width="15" height="10" alt="" style="vertical-align:middle;image-rendering:pixelated">
+            per jump, free from a pacified island.</p></div>
+          <div class="aide-item"><img src="img/site/help/statue_crop.png" width="24" height="36" alt="">
+            <p><b>Sixteen islands</b> of the archipelago hold a god's <b>statue</b>. It only appears
+            once the island is cleared of its monsters, and that island becomes your return point,
+            where the <b>Ariadne's Thread</b> item teleports you from anywhere.</p></div>
+        </div>
+        <div class="fv-panel">
+          <h2><img src="img/site/help/monstre.png" width="24" height="24" alt="" style="vertical-align:middle;image-rendering:pixelated"> Fights</h2>
+          <div class="aide-item"><img src="img/site/help/de.png" width="24" height="24" alt="">
+            <p>Walk onto a monster: a duel of <b>lightning mini-games</b>. A won challenge = one heart
+            less for it; a failed one = damage for you and the temperature rises.</p></div>
+          <div class="aide-item"><img src="img/site/help/camembeurk.png" width="22" height="24" alt="">
+            <p><b>Camemberk</b> — key <b style="color:#feba2b">[C]</b>: heals you during the duel.</p></div>
+          <div class="aide-item"><img src="img/site/help/volovent.png" width="22" height="24" alt="">
+            <p><b>Vol-au-vent</b> — key <b style="color:#feba2b">[V]</b>: lets you flee the current challenge.</p></div>
+          <div class="aide-item"><img src="img/site/help/burilame.png" width="24" height="22" alt="">
+            <p><b>Blade</b> — key <b style="color:#feba2b">[B]</b>: wounds the opponent.</p></div>
+        </div>
+      </div>
+      <div>
+        <div id="fv-gamebox">
+          <img src="img/site/pousty_histoire_400x436.jpg" width="400" height="436" alt="Pousty fighting" style="display:block">
+        </div>
+      </div>
+    </div>
+
+    <div class="fv-cols aide-group">
+      <div>
+        <div id="fv-gamebox">
+          <img src="img/site/pousty_boutique_400x436.jpg" width="400" height="436" alt="Pousty keeping cool" style="display:block">
+        </div>
+      </div>
+      <div class="fv-side">
+        <div class="fv-panel">
+          <h2><img src="img/site/help/glacon_bleu.png" width="20" height="24" alt="" style="vertical-align:middle;image-rendering:pixelated"> Resources</h2>
+          <div class="aide-item"><img src="img/site/help/glacon_rose.png" width="20" height="24" alt="">
+            <p><b>Ice cubes</b> are your games: one per fight. On the ground, an ice cube is worth 5 games,
+            a big block 20.</p></div>
+          <div class="aide-item"><img src="img/site/help/coffre.png" width="24" height="24" alt="">
+            <p><b>Chests</b> open with a <b>key</b>
+            <img src="img/site/help/cle.png" width="16" height="16" alt="" style="vertical-align:middle;image-rendering:pixelated">;
+            <b>green chests</b> require the Magic Wand.</p></div>
+          <div class="aide-item"><img src="img/site/help/coeur_q1.png" width="24" height="22" alt="">
+            <p><b>Four quarter hearts</b> = one more maximum life in combat.</p></div>
+          <div class="aide-item"><img src="img/site/help/sac.png" width="24" height="24" alt="">
+            <p>The <b>bag</b> (bottom bar, in game): permanent and activatable items (radar, prism,
+            dice, Ariadne's thread…). <b>21 items</b> to discover to help you on your quest, not
+            counting the seven runes.</p></div>
+        </div>
+        <div class="fv-credits">
+          <p><b>Original code:</b> <a href="https://motion-twin.com" target="_blank" rel="noopener">Motion Twin</a>.</p>
+          <p>All graphics come from the original game and remain the property of Motion Twin.</p>
+          <p><b>JavaScript port:</b> <a href="https://kitsune.ovh/">Kitsune</a>, with Claude.</p>
+          <p><b>Source code:</b> <a href="https://github.com/realKitsune/twinoid-fever" target="_blank" rel="noopener">GitHub</a></p>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+  <div id="fv-bottom"></div>
+  <footer id="fv-foot"></footer>
+</div>
+<script type="module">
+import { initChrome } from './js-74ba7d15/chrome.js';
+initChrome('aide');
+</script>
+</body>
+</html>

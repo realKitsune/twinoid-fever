@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fever — Liste des mini-jeux</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/fever-74ba7d15.css">
+<link rel="icon" href="favicon.ico">
+</head>
+<body>
+<div id="fv-page">
+  <div id="fv-head"></div>
+  <nav id="fv-nav"></nav>
+  <div id="fv-main">
+    <div class="fv-cols">
+      <div>
+        <div id="fv-gamebox">
+          <canvas id="game" width="800" height="872"></canvas>
+        </div>
+        <div id="fv-status">chargement…</div>
+      </div>
+      <div class="fv-side">
+        <div class="fv-panel">
+          <h2>Liste des mini-jeux</h2>
+          <p>Test des mini-jeux portés : partie relancée en boucle, aucun
+          glaçon consommé, aucune sauvegarde touchée.</p>
+          <p style="margin-top:12px"><label>Mini-jeu<br>
+            <select id="ad-game" class="fv-input" style="width:100%"></select></label></p>
+          <p><label>Difficulté <b id="ad-difval">0.50</b><br>
+            <input id="ad-dif" type="range" min="0" max="1" step="0.05" value="0.5" style="width:100%"></label></p>
+          <p><button id="ad-restart" class="fv-btn">relancer</button></p>
+          <p class="small" id="ad-obj" style="color:#c49a76;font-style:italic"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="fv-bottom"></div>
+  <footer id="fv-foot"></footer>
+</div>
+<script>window.FEVER_V='?v=74ba7d15';</script>
+<script type="module">
+import { initChrome } from './js-74ba7d15/chrome.js';
+initChrome('dev');
+</script>
+<script type="module" src="js-74ba7d15/developpement.js"></script>
+</body>
+</html>

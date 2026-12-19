@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fever — Classement</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/fever-74ba7d15.css">
+<link rel="icon" href="favicon.ico">
+</head>
+<body>
+<div id="fv-page">
+  <div id="fv-head"></div>
+  <nav id="fv-nav"></nav>
+  <div id="fv-main">
+    <div id="rank-root"><p>Chargement…</p></div>
+  </div>
+  <div id="fv-bottom"></div>
+  <footer id="fv-foot"></footer>
+</div>
+<script type="module">
+import { initChrome } from './js-74ba7d15/chrome.js';
+initChrome('classement');
+</script>
+<script type="module">
+import { t } from './js-74ba7d15/tidbar.js';
+import { api, esc, me } from './js-74ba7d15/site.js';
+const root = document.getElementById('rank-root');
+
+// noms d'archipels, dans l'ordre des mondes (comme sur Ma fiche)
+const ARCHIPELS = ['Gonkrogme', 'Sultura', 'Baniflok', 'Grizantol', 'Marshoukrev', 'Dishigan',
+  'Lakulite', 'Koleporsh', 'Murumuru', 'Frisantheme', 'Zulebi'];
+// L'avatar est commun aux trois jeux (users.avatar) ; l'interface de réglage viendra
+// plus tard. URL absolue prise telle quelle, sinon cherchée dans img/site/avatars/.
+function avatarUrl(a) {
+  if (!a) return 'img/site/help/avatar_default.png';
+  return /^(https?:)?\/|^data:/.test(a) ? a : 'img/site/avatars/' + a;
+}
+const nb = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
+// une statistique = son icône et sa valeur, le mot passe en infobulle
+const stat = (icon, v, titre) =>
+  `<span class="fk-stat" title="${titre}"><img src="img/site/help/${icon}" alt="${titre}">${v}</span>`;
+// les runes n'ont pas d'icône dans help/ : on prend celle de l'objet lui-même
+const statRune = (v) =>
+  `<span class="fk-stat" title="runes"><img src="img/site/items/i21.png" alt="runes">${v}</span>`;
+
+Promise.all([api('/ranking'), me()]).then(([r, self]) => {
+  if (!r.players) { root.innerHTML = `<div class="fv-panel"><p>${t('Erreur.')}</p></div>`; return; }
+  const myLogin = self && !self.error ? self.login : null;
+  let html = `<div class="fv-panel" style="min-width:620px"><h2>${t('Meilleurs explorateurs')}</h2>`;
+  if (r.players.length === 0) {
+    html += `<p>${t("Personne au classement pour l'instant : soyez le premier !")}</p>`;
+  } else {
+    html += '<ol class="fk-list">';
+    for (const p of r.players) {
+      const monde = ARCHIPELS[p.wid % ARCHIPELS.length] || '?';
+      html += `<li class="fk-row${p.login === myLogin ? ' me' : ''}">
+        <span class="fk-pos">${p.rank}</span>
+        <img class="fk-ava" src="${esc(avatarUrl(p.avatar))}" width="48" height="48" alt=""
+             onerror="this.src='img/site/help/avatar_default.png'">
+        <span class="fk-name">${esc(p.login)}</span>
+        <span class="fk-score">${nb(p.score)} <small>pts</small></span>
+        <span class="fk-sub">${t('Archipel n°')}${p.wid + 1} — <b>${esc(monde)}</b></span>
+        <span class="fk-stats">
+          ${stat('ile_liberee.png', `${nb(p.done)}/${nb(p.visited)}`, t('îles libérées / visitées'))}
+          ${stat('monstre.png', nb(p.frags || 0), t('monstres vaincus'))}
+          ${stat('sac.png', nb(p.items), t('objets'))}
+          ${stat('statue_crop.png', nb(p.statues), t('statues'))}
+          ${statRune(`${nb(p.runes || 0)}/7`)}</span>
+      </li>`;
+    }
+    html += '</ol>';
+  }
+  html += '</div>';
+  root.innerHTML = html;
+});
+</script>
+</body>
+</html>

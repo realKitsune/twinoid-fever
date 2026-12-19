@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fever — Jouer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/fever-74ba7d15.css">
+<link rel="icon" href="favicon.ico">
+</head>
+<body>
+<div id="fv-page">
+  <div id="fv-head"></div>
+  <nav id="fv-nav"></nav>
+  <div id="fv-main">
+    <div class="fv-cols">
+      <div>
+        <div id="fv-gamebox">
+          <canvas id="game" width="800" height="872"></canvas>
+        </div>
+      </div>
+      <div class="fv-side fv-side-game">
+        <div class="fv-tabs">
+          <a class="on" data-tab="aide"><img src="img/site/menu_aide.png" width="12" height="15" alt="">Aide</a>
+          <a data-tab="histoire"><img src="img/site/menu_atelier.png" width="14" height="15" alt="">Histoire</a>
+          <a data-tab="classement"><img src="img/site/menu_classement.png" width="15" height="15" alt="">Classement</a>
+          <a data-tab="parties"><img src="img/site/menu_glacons.png" width="15" height="15" alt="">+ de parties</a>
+        </div>
+        <div class="fv-sidebox" id="tab-aide">
+          <div data-lang="fr">
+          <p>Dans Fever, éradiquez les envahisseurs Bakélites pour rafraîchir
+          l'atmosphère de votre monde.</p>
+          <h3>Cliquez sur un monstre pour le défier !</h3>
+          <p>Chaque mini-jeu remporté fait perdre un coeur à votre ennemi.
+          Le premier qui n'a plus de coeurs perd l'affrontement.</p>
+          <p class="small">Cette action utilise un
+            <img class="inline" src="img/site/help/glacon_bleu.png" width="10" height="12" alt="glaçon"></p>
+          <h3>Explorez le monde !</h3>
+          <p>Voyagez d'île en île grâce aux <b>arcs-en-ciel</b>. Vous découvrirez de
+          <b>nombreux objets</b> pour vous aider dans votre aventure.</p>
+          <p class="small">Quitter une île contaminée utilise un
+            <img class="inline" src="img/site/help/rainbow.png" width="15" height="10" alt="arc-en-ciel"></p>
+          <p style="margin-top:10px">Chaque jour, vous recevez 3
+            <img class="inline" src="img/site/help/glacon_bleu.png" width="10" height="12" alt=""> et 2
+            <img class="inline" src="img/site/help/rainbow.png" width="15" height="10" alt=""> gratuits.</p>
+          <p style="margin-top:8px"><a href="aide" style="color:#feba2b">Cliquez ici</a>
+            pour accéder à l'aide détaillée</p>
+          </div>
+          <div data-lang="en">
+          <p>In Fever, eradicate the Bakelite invaders to cool down the atmosphere
+          of your world.</p>
+          <h3>Click a monster to challenge it!</h3>
+          <p>Each mini-game you win takes one heart away from your enemy.
+          The first one with no hearts left loses the fight.</p>
+          <p class="small">This action uses one
+            <img class="inline" src="img/site/help/glacon_bleu.png" width="10" height="12" alt="ice cube"></p>
+          <h3>Explore the world!</h3>
+          <p>Travel from island to island thanks to the <b>rainbows</b>. You will discover
+          <b>many items</b> to help you in your adventure.</p>
+          <p class="small">Leaving a contaminated island uses one
+            <img class="inline" src="img/site/help/rainbow.png" width="15" height="10" alt="rainbow"></p>
+          <p style="margin-top:10px">Every day, you receive 3
+            <img class="inline" src="img/site/help/glacon_bleu.png" width="10" height="12" alt=""> and 2
+            <img class="inline" src="img/site/help/rainbow.png" width="15" height="10" alt=""> for free.</p>
+          <p style="margin-top:8px"><a href="aide" style="color:#feba2b">Click here</a>
+            to open the detailed help</p>
+          </div>
+        </div>
+        <div class="fv-sidebox" id="tab-parties" hidden>
+          <h3 style="color:#feba2b;font-size:12px;margin:2px 0 6px"><span data-lang="fr">Votre réserve</span><span data-lang="en">Your stock</span></h3>
+          <div class="gl-stock" id="gl-stock"></div>
+          <div data-lang="fr">
+          <p>Chaque jour, votre stock de <b>glaçons bleus</b> remonte à <b>3</b>
+          et vous recevez <b>2 arcs-en-ciel</b>. Les bleus sont dépensés en premier :
+          ceux qui restent le soir sont perdus, les roses se gardent.</p>
+          <p>Sur les îles, un glaçon au sol vaut <b>5 parties</b>, un gros bloc de glace <b>20</b>.</p>
+          <p>La <b>Glace chimique</b> ajoute un glaçon quotidien, le <b>Parapluie</b> un
+          arc-en-ciel quotidien, et le <b>Prisme</b> convertit un glaçon en trois arcs-en-ciel.</p>
+          </div>
+          <div data-lang="en">
+          <p>Every day, your stock of <b>blue ice cubes</b> goes back up to <b>3</b>
+          and you receive <b>2 rainbows</b>. Blue ones are spent first: those left
+          at night are lost, pink ones are kept.</p>
+          <p>On the islands, an ice cube on the ground is worth <b>5 games</b>, a big ice block <b>20</b>.</p>
+          <p>The <b>Chemical Ice</b> adds a daily ice cube, the <b>Umbrella</b> a daily
+          rainbow, and the <b>Prism</b> turns one ice cube into three rainbows.</p>
+          </div>
+          <div class="fv-bonus-btns" id="gl-bonus"></div>
+        </div>
+        <div class="fv-sidebox" id="tab-classement" hidden>
+          <h3 style="color:#feba2b;font-size:12px;margin:2px 0 2px"><span data-lang="fr">Meilleurs explorateurs</span><span data-lang="en">Top explorers</span></h3>
+          <div id="rk-box"></div>
+          <p class="small" style="margin-top:8px"><a href="classement" style="color:#feba2b"><span data-lang="fr">classement complet</span><span data-lang="en">full ranking</span></a></p>
+        </div>
+        <div class="fv-sidebox" id="tab-histoire" hidden>
+          <div data-lang="fr">
+          <p>Le paisible archipel de <b>Gonkrogme</b> suffoque : les Bakélites, créatures de
+          chocolat nées de la fièvre, ont envahi les îles et corrompu la mer elle-même.</p>
+          <p><b>Pousty</b>, le plus valeureux des pingouins, part rendre leurs couleurs aux îles,
+          une par une — jusqu'au portail dimensionnel qui mène aux archipels suivants.</p>
+          </div>
+          <div data-lang="en">
+          <p>The peaceful archipelago of <b>Gonkrogme</b> is suffocating: the Bakelites, chocolate
+          creatures born of the fever, have invaded the islands and corrupted the sea itself.</p>
+          <p><b>Pousty</b>, the bravest of penguins, sets out to give the islands their colours back,
+          one by one — all the way to the dimensional portal leading to the next archipelagos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="fv-bottom"></div>
+  <footer id="fv-foot"></footer>
+</div>
+<script>window.FEVER_V='?v=74ba7d15';</script>
+<script type="module">
+import { t } from './js-74ba7d15/tidbar.js';
+import { initChrome } from './js-74ba7d15/chrome.js';
+import { initBonus } from './js-74ba7d15/bonus.js';
+initBonus(document.getElementById('gl-bonus'), () => fillStock());
+initChrome('jouer');
+// onglets Aide / Histoire / + de parties
+const tabs = document.querySelectorAll('.fv-tabs a[data-tab]');
+for (const t of tabs) t.onclick = () => {
+  for (const o of tabs) o.classList.toggle('on', o === t);
+  for (const id of ['aide', 'histoire', 'parties', 'classement'])
+    document.getElementById('tab-' + id).hidden = t.dataset.tab !== id;
+  if (t.dataset.tab === 'parties') fillStock();
+  if (t.dataset.tab === 'classement') fillRank();
+};
+let rankLoaded = false;
+async function fillRank() {
+  if (rankLoaded) return;
+  try {
+    const [r, me] = await Promise.all([
+      fetch('api/ranking').then(x => x.json()),
+      fetch('api/me', { credentials: 'same-origin' }).then(x => x.ok ? x.json() : null).catch(() => null),
+    ]);
+    rankLoaded = true;
+    const my = me && me.login;
+    const escq = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    document.getElementById('rk-box').innerHTML = r.players.length
+      ? '<table class="fv-ranktable">' + r.players.slice(0, 10).map(p =>
+          `<tr${p.login === my ? ' class="self"' : ''}><td class="r">${p.rank}</td><td>${escq(p.login)}</td><td class="s">${p.score}</td></tr>`
+        ).join('') + '</table>'
+      : `<p class="small">${t('personne au classement — soyez le premier !')}</p>`;
+  } catch (e) {
+    document.getElementById('rk-box').innerHTML = `<p class="small">${t('classement indisponible')}</p>`;
+  }
+}
+const __noop = () => {};
+// réserve de l'onglet « + de parties » : lue depuis la partie en cours
+async function fillStock() {
+  let d = window.__fever && window.__fever.world && window.__fever.world.loader
+    ? window.__fever.world.loader.data : null;
+  if (!d) {
+    try {
+      const r = await fetch('api/load', { credentials: 'same-origin' });
+      d = (await r.json()).data;
+    } catch (e) { /* déconnecté : la page redirige déjà */ }
+  }
+  if (!d) return;
+  document.getElementById('gl-stock').innerHTML =
+    `<div class="it"><span class="ic"><img src="img/site/help/glacon_rose.png" width="20" height="24" alt=""></span><b>${d._plays || 0}</b><br><span>${t('roses<br>(réserve)')}</span></div>` +
+    `<div class="it"><span class="ic"><img src="img/site/help/glacon_bleu.png" width="20" height="24" alt=""></span><b>${d._dailyPlays || 0}</b><br><span>${t('bleus<br>(du jour)')}</span></div>` +
+    `<div class="it"><span class="ic"><img src="img/site/help/rainbow.png" width="30" height="20" alt=""></span><b>${d._rainbows || 0}</b><br><span>${t('arcs-en-ciel')}</span></div>` +
+    `<div class="it"><span class="ic"><img src="img/site/help/cle.png" width="24" height="24" alt=""></span><b>${(d._inv && d._inv._key) || 0}</b><br><span>${t('clés')}</span></div>`;
+}
+</script>
+<script type="module" src="js-74ba7d15/main.js"></script>
+</body>
+</html>

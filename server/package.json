@@ -1,0 +1,10 @@
+{
+  "name": "fever-server",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "express": "*",
+    "pg": "*",
+    "bcryptjs": "*"
+  }
+}
